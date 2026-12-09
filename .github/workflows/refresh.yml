@@ -10,8 +10,9 @@ on:
     branches: [main]
     paths: ["scripts/**", "requirements.txt", "docs/index.html", "docs/map.html", "docs/js/**", ".github/workflows/**"]
 
+# Read-only by default; only the refresh job asks for write access (it commits the data).
 permissions:
-  contents: write
+  contents: read
 
 # Never let two refreshes race each other's commits.
 concurrency:
@@ -22,6 +23,8 @@ jobs:
   refresh:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: write   # commits refreshed data to main
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
